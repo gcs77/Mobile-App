@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejercicio integrado · Laboratorio web móvil</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  
+</head>
+<body>
+  <header class="pagina-cabecera">
+    <nav class="barra" aria-label="Principal">
+      <a class="marca" href="../index.html">WEB<span>/MÓVIL</span></a>
+      <a href="../index.html#ejemplos">Todos los ejemplos</a>
+    </nav>
+  </header>
+
+  <main>
+    <header class="pagina-hero">
+      <p class="etiqueta">Ejercicio integrado</p>
+      <h1>Registro modular con validación y geolocalización</h1>
+      <p>Combina estructura modular, formulario con restricciones y una geolocalización al registrar.</p>
+    </header>
+
+    <section class="contenedor seccion">
+      <form id="registro" class="formulario panel" novalidate>
+        <div class="registro-grid">
+          <section class="modulo" aria-labelledby="datos-personales">
+            <h2 id="datos-personales">Datos personales</h2>
+            <div class="campo">
+              <label for="nombre">Nombre completo</label>
+              <input id="nombre" name="nombre" autocomplete="name" required minlength="3" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+">
+              <small class="ayuda">Solo letras y espacios.</small>
+            </div>
+            <div class="campo">
+              <label for="correo">Correo electrónico</label>
+              <input id="correo" name="correo" type="email" autocomplete="email" inputmode="email" required>
+              <small class="ayuda">Debe tener formato de correo válido.</small>
+            </div>
+            <div class="campo">
+              <label for="telefono">Teléfono</label>
+              <input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9]{10}" required>
+              <small class="ayuda">Ingresa 10 dígitos.</small>
+            </div>
+          </section>
+
+          <section class="modulo" aria-labelledby="datos-acceso">
+            <h2 id="datos-acceso">Datos de acceso</h2>
+            <div class="campo">
+              <label for="edad">Edad</label>
+              <input id="edad" name="edad" type="number" min="16" max="90" required>
+              <small class="ayuda">Usa un valor entre 16 y 90.</small>
+            </div>
+            <div class="campo">
+              <label for="codigo">Código de usuario</label>
+              <input id="codigo" name="codigo" pattern="[A-Z]{3}-[0-9]{3}" required>
+              <small class="ayuda">Formato ejemplo: ABC-123</small>
+            </div>
+            <div class="campo">
+              <label for="curso">Curso</label>
+              <select id="curso" name="curso" required>
+                <option value="">Seleccione uno</option>
+                <option value="Apps móviles">Apps móviles</option>
+                <option value="Diseño web">Diseño web</option>
+                <option value="Programación">Programación</option>
+              </select>
+            </div>
+          </section>
+        </div>
+
+        <div class="acciones">
+          <button type="submit">Registrar</button>
+          <button type="reset" class="secundario">Limpiar</button>
+        </div>
+      </form>
+
+      <p id="mensaje" class="mensaje" aria-live="polite">Completa el formulario y registra para ver tu ubicación.</p>
+      <div id="resumen" class="resumen" aria-live="polite">Aún no hay un registro guardado.</div>
+
+      <a class="volver" href="../index.html#ejemplos">← Volver al laboratorio</a>
+    </section>
+  </main>
+
+  <script>
+    const formulario = document.querySelector('#registro');
+    const mensaje = document.querySelector('#mensaje');
+    const resumen = document.querySelector('#resumen');
+
+    function mostrarResumen(datos, ubicacionTexto) {
+      resumen.innerHTML = `
+        <strong>Registro completado</strong><br>
+        Nombre: ${datos.nombre}<br>
+        Correo: ${datos.correo}<br>
+        Teléfono: ${datos.telefono}<br>
+        Edad: ${datos.edad}<br>
+        Código: ${datos.codigo}<br>
+        Curso: ${datos.curso}<br>
+        Ubicación: ${ubicacionTexto}
+      `;
+    }
+
+    function cargarUltimoRegistro() {
+      const guardado = localStorage.getItem('registro-usuario');
+      if (!guardado) return;
+
+      try {
+        const datos = JSON.parse(guardado);
+        resumen.innerHTML = `
+          <strong>Último registro guardado</strong><br>
+          Nombre: ${datos.nombre}<br>
+          Correo: ${datos.correo}<br>
+          Curso: ${datos.curso}<br>
+          Ubicación: ${datos.ubicacion}
+        `;
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    formulario.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+
+      if (!formulario.checkValidity()) {
+        formulario.reportValidity();
+        mensaje.textContent = 'Revisa los campos en rojo antes de registrar.';
+        return;
+      }
+
+      mensaje.textContent = 'Solicitando tu ubicación...';
+
+      if (!navigator.geolocation) {
+        mensaje.textContent = 'Tu navegador no soporta geolocalización.';
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => {
+          const datos = Object.fromEntries(new FormData(formulario).entries());
+          const ubicacionTexto = `${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)} (precisión aprox. ${Math.round(coords.accuracy)} m)`;
+          const fecha = new Date().toLocaleString('es-CO');
+
+          mensaje.textContent = `Registro exitoso. Se obtuvo tu ubicación en ${fecha}.`;
+          mostrarResumen(datos, ubicacionTexto);
+
+          localStorage.setItem('registro-usuario', JSON.stringify({
+            ...datos,
+            ubicacion: ubicacionTexto,
+            fecha
+          }));
+        },
+        (error) => {
+          mensaje.textContent = `No fue posible obtener la ubicación: ${error.message}`;
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+
+    cargarUltimoRegistro();
+  </script>
+</body>
+</html>

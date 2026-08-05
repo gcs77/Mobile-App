@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>localStorage · Laboratorio web móvil</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <header class="pagina-cabecera"><nav class="barra" aria-label="Principal"><a class="marca" href="../index.html">WEB<span>/MÓVIL</span></a><a href="../index.html#ejemplos">Todos los ejemplos</a></nav></header>
+  <main>
+    <header class="pagina-hero"><p class="etiqueta">Ejemplo 07</p><h1>Persistencia con localStorage</h1><p>Guarde un nombre, recargue la página y compruebe que el dato continúa en el navegador.</p></header>
+    <section class="contenedor seccion">
+      <div class="panel formulario">
+        <div class="campo"><label for="nombre">Nombre para recordar</label><input id="nombre" autocomplete="name"></div>
+        <div class="acciones"><button id="guardar">Guardar</button><button id="eliminar" class="secundario">Eliminar</button></div>
+        <p id="saludo" class="mensaje" aria-live="polite">No hay una preferencia guardada.</p>
+      </div>
+      <pre class="codigo"><code>localStorage.setItem("nombre", valor);
+const guardado = localStorage.getItem("nombre");
+localStorage.removeItem("nombre");</code></pre>
+      <div class="nota"><strong>Límite:</strong> localStorage es síncrono y adecuado solo para información pequeña, no sensible.</div>
+      <div class="reto"><strong>Reto:</strong> guarde también una preferencia de tema claro u oscuro.</div>
+      <a class="volver" href="../index.html#ejemplos">← Volver al laboratorio</a>
+    </section>
+  </main>
+  <script>
+    const entrada = document.querySelector("#nombre");
+    const salida = document.querySelector("#saludo");
+    function mostrar() {
+      const nombre = localStorage.getItem("nombre-estudiante");
+      salida.textContent = nombre ? `Hola, ${nombre}. El dato permanece después de recargar.` : "No hay una preferencia guardada.";
+    }
+    document.querySelector("#guardar").addEventListener("click", () => {
+      const nombre = entrada.value.trim();
+      if (nombre) localStorage.setItem("nombre-estudiante", nombre);
+      entrada.value = "";
+      mostrar();
+    });
+    document.querySelector("#eliminar").addEventListener("click", () => {
+      localStorage.removeItem("nombre-estudiante");
+      mostrar();
+    });
+    mostrar();
+  </script>
+</body>
+</html>

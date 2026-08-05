@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f7a">
+  <title>PWA · Laboratorio web móvil</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+</head>
+<body>
+  <header class="pagina-cabecera"><nav class="barra" aria-label="Principal"><a class="marca" href="../index.html">WEB<span>/MÓVIL</span></a><a href="../index.html#ejemplos">Todos los ejemplos</a></nav></header>
+  <main>
+    <header class="pagina-hero"><p class="etiqueta">Ejemplo 09</p><h1>Aplicación web instalable</h1><p>Manifest, HTTPS y service worker conectan la web con capacidades propias de una aplicación.</p></header>
+    <section class="contenedor seccion">
+      <div class="panel">
+        <h2>Estado del ejemplo</h2>
+        <p id="estado" class="mensaje" aria-live="polite">Comprobando service worker…</p>
+        <ol>
+          <li>El manifiesto define nombre, colores, inicio y modo de presentación.</li>
+          <li>El service worker guarda los archivos esenciales.</li>
+          <li>HTTPS permite capacidades sensibles y una instalación segura.</li>
+        </ol>
+      </div>
+      <pre class="codigo"><code>if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("../service-worker.js");
+}</code></pre>
+      <div class="nota"><strong>Prueba:</strong> visite primero la página con conexión, active el modo sin conexión en DevTools y recárguela.</div>
+      <div class="reto"><strong>Reto:</strong> agregue un nuevo archivo a la lista RECURSOS del service worker y cambie el nombre de la caché.</div>
+      <a class="volver" href="../index.html#ejemplos">← Volver al laboratorio</a>
+    </section>
+  </main>
+  <script>
+    const estado = document.querySelector("#estado");
+    if (!("serviceWorker" in navigator)) {
+      estado.textContent = "Este navegador no soporta service workers.";
+    } else if (!location.protocol.startsWith("http")) {
+      estado.textContent = "Abra el laboratorio desde un servidor local o HTTPS para registrar el service worker.";
+    } else {
+      navigator.serviceWorker.register("../service-worker.js")
+        .then(() => estado.textContent = "Service worker registrado. El laboratorio puede usar su caché sin conexión.")
+        .catch((error) => estado.textContent = `No se pudo registrar: ${error.message}`);
+    }
+  </script>
+</body>
+</html>

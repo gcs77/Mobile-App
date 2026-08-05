@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imágenes adaptables · Laboratorio web móvil</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <header class="pagina-cabecera"><nav class="barra" aria-label="Principal"><a class="marca" href="../index.html">WEB<span>/MÓVIL</span></a><a href="../index.html#ejemplos">Todos los ejemplos</a></nav></header>
+  <main>
+    <header class="pagina-hero"><p class="etiqueta">Ejemplo 04</p><h1>Imágenes adaptables</h1><p>srcset ofrece alternativas; sizes informa cuánto espacio ocupará la imagen.</p></header>
+    <section class="contenedor seccion">
+      <figure class="panel">
+        <img
+          src="../imagenes/web-movil-960.jpg"
+          srcset="../imagenes/web-movil-480.jpg 480w, ../imagenes/web-movil-960.jpg 960w"
+          sizes="(width < 48rem) 100vw, 60vw"
+          width="960"
+          height="520"
+          alt="Composición gráfica sobre desarrollo web para móviles">
+        <figcaption>Abra Network en DevTools y observe cuál archivo solicita el navegador.</figcaption>
+      </figure>
+      <pre class="codigo"><code>&lt;img
+  src="web-movil-960.jpg"
+  srcset="web-movil-480.jpg 480w,
+          web-movil-960.jpg 960w"
+  sizes="(width &lt; 48rem) 100vw, 60vw"
+  alt="Composición gráfica sobre desarrollo web móvil"&gt;</code></pre>
+      <div class="reto"><strong>Reto:</strong> cambie sizes a 100vw y compare la selección del navegador.</div>
+      <a class="volver" href="../index.html#ejemplos">← Volver al laboratorio</a>
+    </section>
+  </main>
+</body>
+</html>

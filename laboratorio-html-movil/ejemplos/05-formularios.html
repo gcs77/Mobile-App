@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formularios móviles · Laboratorio web móvil</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <header class="pagina-cabecera"><nav class="barra" aria-label="Principal"><a class="marca" href="../index.html">WEB<span>/MÓVIL</span></a><a href="../index.html#ejemplos">Todos los ejemplos</a></nav></header>
+  <main>
+    <header class="pagina-hero"><p class="etiqueta">Ejemplo 05</p><h1>Formularios móviles</h1><p>Pruebe los campos desde un teléfono y observe cómo cambia el teclado.</p></header>
+    <section class="contenedor seccion">
+      <form id="formulario" class="formulario panel">
+        <div class="campo"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+        <div class="campo"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="campo"><label for="telefono">Celular</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="campo"><label for="fecha">Fecha del evento</label><input id="fecha" name="fecha" type="date" required></div>
+        <div class="campo"><label for="cantidad">Cantidad de acompañantes</label><input id="cantidad" name="cantidad" type="number" min="0" max="10 " required></div>
+
+        <button type="submit">Enviar inscripción</button>
+      </form>
+      <p id="mensaje" class="mensaje" aria-live="polite">Complete los datos y envíe el formulario.</p>
+      <pre class="codigo"><code>&lt;label for="correo"&gt;Correo&lt;/label&gt;
+&lt;input id="correo" name="correo"
+  type="email"
+  autocomplete="email"
+  inputmode="email"
+  required&gt;</code></pre>
+      <div class="reto"><strong>Reto:</strong> agregue un campo numérico para la cantidad de acompañantes.</div>
+      <a class="volver" href="../index.html#ejemplos">← Volver al laboratorio</a>
+    </section>
+  </main>
+  <script>
+    document.querySelector("#formulario").addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      document.querySelector("#mensaje").textContent = "Formulario válido. En una aplicación real, ahora se enviaría al servidor.";
+    });
+  </script>
+</body>
+</html>

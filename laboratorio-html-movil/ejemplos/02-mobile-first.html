@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile-first · Laboratorio web móvil</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <header class="pagina-cabecera"><nav class="barra" aria-label="Principal"><a class="marca" href="../index.html">WEB<span>/MÓVIL</span></a><a href="../index.html#ejemplos">Todos los ejemplos</a></nav></header>
+  <main>
+    <header class="pagina-hero"><p class="etiqueta">Ejemplo 02</p><h1>Mobile-first y Grid</h1><p>La página comienza con una columna. La media query añade columnas solamente cuando existe espacio.</p></header>
+    <section class="contenedor seccion">
+      <h2>Redimensione la ventana</h2>
+      <div class="eventos panel">
+        <article class="evento"><time>9:00</time><h3>Interfaces accesibles</h3><p>Laboratorio 2</p></article>
+        <article class="evento"><time>11:00</time><h3>Web móvil sin fricción</h3><p>Auditorio</p></article>
+        <article class="evento"><time>14:00</time><h3>Aplicaciones instalables</h3><p>Aula 401</p></article>
+      </div>
+      <pre class="codigo"><code>.eventos {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (width &gt;= 45rem) {
+  .eventos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}</code></pre>
+      <div class="reto"><strong>Reto:</strong> cambie el breakpoint de 64rem a 45rem y describa qué ocurre.</div>
+      <a class="volver" href="../index.html#ejemplos">← Volver al laboratorio</a>
+    </section>
+  </main>
+</body>
+</html>

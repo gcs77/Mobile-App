@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f7a">
+  <title>Laboratorio web móvil · UNAULA</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <header class="portada">
+    <nav class="barra" aria-label="Principal">
+      <a class="marca" href="index.html">WEB<span>/MÓVIL</span></a>
+      <a href="#ejemplos">Ejemplos</a>
+    </nav>
+    <div class="portada-contenido">
+      <p class="etiqueta">Laboratorio independiente · UNAULA</p>
+      <h1>Ejemplos reales para probar desde cualquier móvil.</h1>
+      <p>Todos los ejercicios son archivos HTML editables. No necesitan ChatGPT ni una cuenta para funcionar.</p>
+      <a class="boton primario" href="#ejemplos">Abrir ejemplos</a>
+    </div>
+  </header>
+
+  <main id="ejemplos" class="contenedor">
+    <section class="introduccion">
+      <p class="etiqueta">Ruta sugerida</p>
+      <h2>Abra, observe, modifique y vuelva a probar.</h2>
+      <p>Los ejemplos avanzan desde la estructura semántica hasta una aplicación instalable. Cada página incluye una explicación, el resultado y un pequeño reto.</p>
+    </section>
+
+    <section class="lista-ejemplos" aria-label="Ejemplos disponibles">
+      <a class="tarjeta-enlace" href="ejemplos/01-semantica.html">
+        <span>01</span><h3>HTML semántico</h3><p>Estructura una cartelera con header, nav, main, article y footer.</p>
+      </a>
+      <a class="tarjeta-enlace" href="ejemplos/02-mobile-first.html">
+        <span>02</span><h3>Mobile-first y Grid</h3><p>Una columna como base y tres cuando el contenido tiene espacio.</p>
+      </a>
+      <a class="tarjeta-enlace" href="ejemplos/03-medidas-fluidas.html">
+        <span>03</span><h3>Medidas fluidas</h3><p>Prueba min(), max(), clamp(), rem y porcentajes.</p>
+      </a>
+      <a class="tarjeta-enlace" href="ejemplos/04-imagenes-responsive.html">
+        <span>04</span><h3>Imágenes adaptables</h3><p>El navegador elige entre varios tamaños mediante srcset y sizes.</p>
+      </a>
+      <a class="tarjeta-enlace" href="ejemplos/05-formularios.html">
+        <span>05</span><h3>Formularios móviles</h3><p>Tipos de campo, etiquetas, autocompletado y validación.</p>
+      </a>
+      <a class="tarjeta-enlace" href="ejemplos/Ejercicio1.html">
+        <span>EX</span><h3>Ejercicio integrado</h3><p>Formulario modular con validación, almacenamiento y geolocalización.</p>
+      </a>
+      <a class="tarjeta-enlace" href="ejemplos/06-accesibilidad.html">
+        <span>06</span><h3>Accesibilidad táctil</h3><p>Foco visible, contraste, movimiento reducido y controles cómodos.</p>
+      </a>
+      <a class="tarjeta-enlace" href="ejemplos/07-almacenamiento.html">
+        <span>07</span><h3>localStorage</h3><p>Guarda y elimina una preferencia dentro del navegador.</p>
+      </a>
+      <a class="tarjeta-enlace" href="ejemplos/08-geolocalizacion.html">
+        <span>08</span><h3>Geolocalización</h3><p>Solicita permiso, muestra coordenadas y maneja los errores.</p>
+      </a>
+      <a class="tarjeta-enlace" href="ejemplos/09-pwa.html">
+        <span>09</span><h3>PWA y modo sin conexión</h3><p>Registra un service worker y explica cómo instalar la aplicación.</p>
+      </a>
+      <a class="tarjeta-enlace destacado" href="ejemplos/10-reto-cartelera.html">
+        <span>10</span><h3>Reto integrador</h3><p>Cartelera completa: responsive, formulario, accesibilidad y persistencia.</p>
+      </a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <strong>Programación de aplicaciones móviles</strong>
+    <span>Laboratorio web · UNAULA</span>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reto: cartelera · Laboratorio web móvil</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <header class="pagina-cabecera">
+    <nav class="barra" aria-label="Principal">
+      <a class="marca" href="../index.html">AGENDA<span>/UNAULA</span></a>
+      <a href="#inscripcion">Inscribirme</a>
+    </nav>
+  </header>
+  <main>
+    <header class="pagina-hero">
+      <p class="etiqueta">Reto integrador resuelto</p>
+      <h1>Semana de ingeniería</h1>
+      <p>Una solución de referencia que reúne estructura, adaptación, formulario, accesibilidad y persistencia.</p>
+    </header>
+    <section class="contenedor seccion" aria-labelledby="agenda">
+      <h2 id="agenda">Agenda</h2>
+      <div class="eventos">
+        <article class="evento"><time datetime="2026-07-30T09:00">9:00</time><h3>Interfaces accesibles</h3><p>Laboratorio 2</p><button class="elegir" data-evento="Interfaces accesibles">Elegir</button></article>
+        <article class="evento"><time datetime="2026-07-30T11:00">11:00</time><h3>Web móvil sin fricción</h3><p>Auditorio</p><button class="elegir" data-evento="Web móvil sin fricción">Elegir</button></article>
+        <article class="evento"><time datetime="2026-07-30T14:00">14:00</time><h3>Aplicaciones instalables</h3><p>Aula 401</p><button class="elegir" data-evento="Aplicaciones instalables">Elegir</button></article>
+      </div>
+    </section>
+    <section id="inscripcion" class="contenedor seccion" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Inscripción</h2>
+      <form id="formulario" class="formulario panel">
+        <div class="campo"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" required></div>
+        <div class="campo"><label for="correo">Correo</label><input id="correo" type="email" autocomplete="email" required></div>
+        <div class="campo"><label for="evento">Evento</label><select id="evento" required><option value="">Seleccione…</option><option>Interfaces accesibles</option><option>Web móvil sin fricción</option><option>Aplicaciones instalables</option></select></div>
+        <button type="submit">Confirmar inscripción</button>
+      </form>
+      <p id="mensaje" class="mensaje" aria-live="polite">Seleccione un evento y complete sus datos.</p>
+      <div class="reto"><strong>Trabajo de clase:</strong> cambie contenido y colores, agregue una imagen responsive y pruebe 320, 375, 768 y 1024 px.</div>
+      <a class="volver" href="../index.html#ejemplos">← Volver al laboratorio</a>
+    </section>
+  </main>
+  <script>
+    const selector = document.querySelector("#evento");
+    const mensaje = document.querySelector("#mensaje");
+    const preferido = localStorage.getItem("evento-preferido");
+    if (preferido) selector.value = preferido;
+    document.querySelectorAll(".elegir").forEach((boton) => {
+      boton.addEventListener("click", () => {
+        selector.value = boton.dataset.evento;
+        localStorage.setItem("evento-preferido", selector.value);
+        document.querySelector("#inscripcion").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+    document.querySelector("#formulario").addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      localStorage.setItem("evento-preferido", selector.value);
+      mensaje.textContent = `Inscripción simulada para “${selector.value}”. La preferencia quedó guardada en este navegador.`;
+    });
+  </script>
+</body>
+</html>

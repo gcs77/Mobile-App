@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medidas fluidas · Laboratorio web móvil</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <header class="pagina-cabecera"><nav class="barra" aria-label="Principal"><a class="marca" href="../index.html">WEB<span>/MÓVIL</span></a><a href="../index.html#ejemplos">Todos los ejemplos</a></nav></header>
+  <main>
+    <header class="pagina-hero"><p class="etiqueta">Ejemplo 03</p><h1>Medidas fluidas</h1><p>Los límites mantienen el contenido legible, mientras el valor fluido responde al espacio.</p></header>
+    <section class="contenedor seccion">
+      <p class="titulo-fluido"><strong>Este título crece sin volverse incontrolable.</strong></p>
+      <div class="rejilla-demo">
+        <div class="caja-demo">1fr</div><div class="caja-demo">1fr</div><div class="caja-demo">1fr</div>
+      </div>
+      <pre class="codigo"><code>.contenedor {
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+}
+
+.titulo {
+  font-size: clamp(2rem, 8vw, 5rem);
+}</code></pre>
+      <div class="nota"><strong>Observe:</strong> clamp() recibe un mínimo, un valor preferido y un máximo.</div>
+      <div class="reto"><strong>Reto:</strong> cambie el máximo a 8rem y pruebe una pantalla ancha.</div>
+      <a class="volver" href="../index.html#ejemplos">← Volver al laboratorio</a>
+    </section>
+  </main>
+</body>
+</html>

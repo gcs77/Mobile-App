@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML semántico · Laboratorio web móvil</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <header class="pagina-cabecera">
+    <nav class="barra" aria-label="Principal">
+      <a class="marca" href="../index.html">WEB<span>/MÓVIL</span></a>
+      <a href="../index.html#ejemplos">Todos los ejemplos</a>
+    </nav>
+  </header>
+  <main>
+    <header class="pagina-hero">
+      <p class="etiqueta">Ejemplo 01</p>
+      <h1>HTML semántico</h1>
+      <p>La estructura describe el propósito del contenido antes de aplicar CSS.</p>
+    </header>
+    <section class="contenedor seccion" aria-labelledby="resultado">
+      <h2 id="resultado">Resultado</h2>
+      <div class="panel">
+        <header>
+          <strong>Agenda UNAULA</strong>
+          <nav aria-label="Agenda"><a href="#evento">Ir al evento destacado</a></nav>
+        </header>
+        <main>
+          <article id="evento" class="evento">
+            <time datetime="2026-07-30T14:00">30 de julio · 2:00 p. m.</time>
+            <h3>Feria de aplicaciones móviles</h3>
+            <p>Presentación de proyectos construidos por estudiantes.</p>
+          </article>
+          <br>
+          <article id="evento2" class="evento">
+            <time datetime="2026-07-30T14:00">30 de julio · 2:00 p. m.</time>
+            <h3>Feria de redes de datos</h3>
+            <p>Presentación de proyectos construidos por estudiantes.</p>
+          </article>
+        </main>
+        <footer><small>Universidad Autónoma Latinoamericana · Medellín</small></footer>
+      </div>
+      
+      
+      <h2>Código principal</h2>
+      <pre class="codigo"><code>&lt;header&gt;
+  &lt;nav aria-label="Agenda"&gt;...&lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;time datetime="2026-07-30T14:00"&gt;...&lt;/time&gt;
+    &lt;h1&gt;Feria de aplicaciones móviles&lt;/h1&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+&lt;footer&gt;UNAULA · Medellín&lt;/footer&gt;</code></pre>
+      <div class="reto"><strong>Reto:</strong> agregue un segundo evento y decida si debe ser otro article o una section.</div>
+      <a class="volver" href="../index.html#ejemplos">← Volver al laboratorio</a>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accesibilidad táctil · Laboratorio web móvil</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <style>
+    .muestra-foco a { margin: .5rem; }
+    .movimiento { width: 5rem; height: 5rem; margin-block: 1rem; background: var(--naranja); animation: mover 2s ease-in-out infinite alternate; }
+    @keyframes mover { to { transform: translateX(min(70vw, 30rem)); } }
+    @media (prefers-reduced-motion: reduce) { .movimiento { animation: none; } }
+  </style>
+</head>
+<body>
+  <header class="pagina-cabecera"><nav class="barra" aria-label="Principal"><a class="marca" href="../index.html">WEB<span>/MÓVIL</span></a><a href="../index.html#ejemplos">Todos los ejemplos</a></nav></header>
+  <main>
+    <header class="pagina-hero"><p class="etiqueta">Ejemplo 06</p><h1>Accesibilidad táctil</h1><p>Use Tab para observar el foco y pruebe los controles con el pulgar.</p></header>
+    <section class="contenedor seccion">
+      <div class="panel muestra-foco">
+        <h2>Controles cómodos</h2>
+        <div class="acciones">
+          <button class="control-grande">Guardar</button>
+          <button class="control-grande secundario">Cancelar</button>
+          <a class="boton" href="#codigo">Ir al código</a>
+        </div>
+        <h2>Preferencia de movimiento</h2>
+        <div class="movimiento" aria-label="Cuadrado naranja animado"></div>
+        <p>Si el sistema tiene activada la reducción de movimiento, la animación se detiene.</p>
+      </div>
+      <pre id="codigo" class="codigo"><code>.control {
+  min-block-size: 44px;
+}
+
+:focus-visible {
+  outline: 3px solid #ff8a00;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animado { animation: none; }
+}</code></pre>
+      <div class="reto"><strong>Reto:</strong> intente completar el recorrido sin ratón ni gestos táctiles.</div>
+      <a class="volver" href="../index.html#ejemplos">← Volver al laboratorio</a>
+    </section>
+  </main>
+</body>
+</html>

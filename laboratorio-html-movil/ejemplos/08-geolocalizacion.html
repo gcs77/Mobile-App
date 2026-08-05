@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geolocalización · Laboratorio web móvil</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <header class="pagina-cabecera"><nav class="barra" aria-label="Principal"><a class="marca" href="../index.html">WEB<span>/MÓVIL</span></a><a href="../index.html#ejemplos">Todos los ejemplos</a></nav></header>
+  <main>
+    <header class="pagina-hero"><p class="etiqueta">Ejemplo 08</p><h1>Geolocalización con permiso</h1><p>La ubicación se solicita después de una acción y se manejan autorización, espera y error.</p></header>
+    <section class="contenedor seccion">
+      <div class="panel">
+        <p>Usaremos las coordenadas únicamente para mostrarlas en esta pantalla. No se envían ni almacenan.</p>
+        <button id="ubicacion">Compartir mi ubicación</button>
+        <p id="resultado" class="mensaje" aria-live="polite">Aún no se ha solicitado la ubicación.</p>
+      </div>
+      <pre class="codigo"><code>navigator.geolocation.getCurrentPosition(
+  ({ coords }) =&gt; mostrar(coords),
+  (error) =&gt; mostrarError(error),
+  { timeout: 8000 }
+);</code></pre>
+      <div class="nota"><strong>Importante:</strong> en un móvil, la geolocalización normalmente requiere HTTPS o localhost.</div>
+      <div class="reto"><strong>Reto:</strong> rechace el permiso y mejore el mensaje mostrado al usuario.</div>
+      <a class="volver" href="../index.html#ejemplos">← Volver al laboratorio</a>
+    </section>
+  </main>
+  <script>
+    const salida = document.querySelector("#resultado");
+    document.querySelector("#ubicacion").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        salida.textContent = "Este navegador no ofrece geolocalización.";
+        return;
+      }
+      salida.textContent = "Esperando autorización…";
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => salida.textContent = `Latitud: ${coords.latitude.toFixed(5)} · Longitud: ${coords.longitude.toFixed(5)} · precisión aproximada: ${Math.round(coords.accuracy)} m`,
+        (error) => salida.textContent = `No fue posible obtener la ubicación: ${error.message}`,
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    });
+  </script>
+</body>
+</html>
